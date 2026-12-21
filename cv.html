@@ -14,120 +14,205 @@
             color: #1f2937;
         }
         .a4-container {
-            width: 210mm;
+            width: 100%;
+            max-width: 210mm;
             min-height: 297mm;
             background: white;
             margin: 20px auto;
-            padding: 40px;
+            padding: 24px;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
+        @media (min-width: 640px) {
+            .a4-container {
+                padding: 32px 38px;
+            }
+        }
+        @page {
+            size: A4;
+            margin: 10mm 12mm;
+        }
         @media print {
-            body { background: white; margin: 0; }
-            .a4-container { box-shadow: none; margin: 0; padding: 20px; width: 100%; }
-            .no-print { display: none; }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body {
+                background: white !important;
+                margin: 0 !important;
+            }
+            .a4-container {
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: none !important;
+                min-height: auto !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            section, .keep-together {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            a {
+                text-decoration: none !important;
+            }
         }
     </style>
 </head>
-<body>
+<body class="px-3 sm:px-4 pb-8 print:px-0 print:pb-0">
 
     <!-- Print Button (Hidden when printing) -->
-    <div class="text-center pt-8 no-print">
-        <button onclick="window.print()" class="bg-blue-600 text-white px-6 py-2 rounded shadow hover:bg-blue-700 transition">
+    <div class="text-center pt-6 no-print">
+        <button onclick="window.print()" class="bg-blue-600 text-white px-6 py-2.5 rounded-md shadow hover:bg-blue-700 transition font-medium text-sm">
             <i class="fas fa-print mr-2"></i> Print or Save as PDF
         </button>
-        <p class="text-sm text-gray-500 mt-2">Make sure to enable "Background graphics" in print settings for best results.</p>
+        <p class="text-xs sm:text-sm text-gray-500 mt-2">Select A4 paper size and enable &ldquo;Background graphics&rdquo; in print settings for best results.</p>
     </div>
 
     <!-- CV Canvas -->
-    <div class="a4-container">
-        
+    <main class="a4-container rounded-sm print:rounded-none">
+
         <!-- Header -->
-        <header class="border-b-2 border-gray-200 pb-6 mb-6 flex justify-between items-center">
+        <header class="border-b-2 border-gray-200 pb-4 mb-5 flex flex-col sm:flex-row print:flex-row justify-between items-start sm:items-center print:items-center gap-4">
             <div>
-                <h1 class="text-4xl font-bold text-gray-900 tracking-tight">David Apryansyah</h1>
-                <p class="text-lg text-blue-600 font-medium mt-1">Full-Stack Web Developer & IT Enthusiast</p>
+                <h1 class="text-3xl sm:text-4xl print:text-[32px] font-bold text-gray-900 tracking-tight leading-tight">David Apryansyah</h1>
+                <p class="text-base sm:text-lg print:text-base text-blue-600 font-medium mt-1">Full-Stack Web Developer &amp; IT Enthusiast</p>
             </div>
-            <div class="text-right text-sm text-gray-600 space-y-1">
-                <p><i class="fab fa-whatsapp w-4 text-center mr-1"></i> +62 877 3138 1408</p>
-                <p><i class="fab fa-linkedin w-4 text-center mr-1"></i> linkedin.com/in/david-apryansyah-2a069121b</p>
-                <p><i class="fab fa-github w-4 text-center mr-1"></i> github.com/davidaprr</p>
-                <p><i class="fab fa-instagram w-4 text-center mr-1"></i> @dapryann</p>
+            <div class="text-left sm:text-right print:text-right text-xs sm:text-[13px] print:text-[12px] text-gray-600 space-y-1">
+                <p>
+                    <a href="mailto:davidaprr@gmail.com" class="hover:text-blue-600 transition inline-flex items-center gap-1.5 break-all">
+                        <i class="fas fa-envelope w-4 text-center text-red-500"></i>
+                        <span>davidaprr@gmail.com</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="https://wa.me/6287731381408" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition inline-flex items-center gap-1.5">
+                        <i class="fab fa-whatsapp w-4 text-center text-green-600"></i>
+                        <span>+62 877 3138 1408</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="https://www.linkedin.com/in/david-apryansyah-2a069121b/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition inline-flex items-center gap-1.5 break-all">
+                        <i class="fab fa-linkedin w-4 text-center text-blue-700"></i>
+                        <span>linkedin.com/in/david-apryansyah-2a069121b</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="https://github.com/davidaprr" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition inline-flex items-center gap-1.5">
+                        <i class="fab fa-github w-4 text-center text-gray-800"></i>
+                        <span>github.com/davidaprr</span>
+                    </a>
+                </p>
+                <p>
+                    <a href="https://instagram.com/dapryann" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition inline-flex items-center gap-1.5">
+                        <i class="fab fa-instagram w-4 text-center text-pink-600"></i>
+                        <span>@dapryann</span>
+                    </a>
+                </p>
             </div>
         </header>
 
         <!-- Summary -->
-        <section class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800 uppercase tracking-wider mb-2 border-l-4 border-blue-600 pl-2">Professional Summary</h2>
-            <p class="text-gray-700 leading-relaxed text-sm">
-                Information Systems student at Universitas Terbuka with a strong passion for full-stack web development and AI integration. Proven track record in IT support, technical engineering, and retail management. Dedicated to building efficient, scalable, and elegant digital experiences utilizing modern frameworks and local AI agents.
+        <section class="mb-5">
+            <h2 class="text-base sm:text-lg print:text-[15px] font-bold text-gray-800 uppercase tracking-wider mb-2 border-l-4 border-blue-600 pl-2.5">Professional Summary</h2>
+            <p class="text-gray-700 leading-relaxed text-[13px] print:text-[12px]">
+                Information Systems student at Universitas Terbuka with a strong passion for full-stack web development and AI integration. Proven track record in technical sales engineering, IT support, network engineering, and retail operations. Dedicated to building efficient, scalable, and elegant digital experiences utilizing modern frameworks and local AI agents.
             </p>
         </section>
 
         <!-- Experience -->
-        <section class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800 uppercase tracking-wider mb-4 border-l-4 border-blue-600 pl-2">Work Experience</h2>
-            
-            <div class="space-y-4">
-                <div>
-                    <div class="flex justify-between items-baseline">
-                        <h3 class="font-semibold text-gray-900">Staff Sales Engineer</h3>
-                        <span class="text-sm font-medium text-gray-500">PT. Indonesia Steel Tube Works</span>
+        <section class="mb-5">
+            <h2 class="text-base sm:text-lg print:text-[15px] font-bold text-gray-800 uppercase tracking-wider mb-3 border-l-4 border-blue-600 pl-2.5">Work Experience</h2>
+
+            <div class="space-y-3 print:space-y-2.5">
+                <div class="keep-together">
+                    <div class="flex flex-col sm:flex-row print:flex-row sm:justify-between print:justify-between sm:items-baseline print:items-baseline gap-0.5 sm:gap-2">
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-sm print:text-[13px] inline">Staff Sales Engineer</h3>
+                            <span class="text-xs sm:text-[13px] print:text-[12px] text-gray-400 mx-1 hidden sm:inline print:inline">&bull;</span>
+                            <span class="block sm:inline print:inline text-xs sm:text-[13px] print:text-[12px] font-medium text-gray-600">PT. Indonesia Steel Tube Works</span>
+                        </div>
+                        <span class="text-xs print:text-[11.5px] font-medium text-gray-500 whitespace-nowrap shrink-0">Sep 2026 &ndash; Present</span>
                     </div>
-                    <ul class="list-disc list-inside text-sm text-gray-700 mt-1 space-y-0.5">
+                    <ul class="list-disc list-outside ml-4 text-[13px] print:text-[12px] text-gray-700 mt-1 space-y-0.5 leading-snug">
+                        <li>Prepared and managed technical specifications for steel pipes and related materials using Microsoft Dynamics 365 and Excel to ensure accurate production and order data.</li>
+                        <li>Determined production machine routing by directing which machine or line processes each pipe specification based on technical requirements.</li>
                         <li>Provided technical product presentations to clients and partners.</li>
                         <li>Managed client relations and assisted in technical sales to ensure optimal solutions.</li>
                     </ul>
                 </div>
 
-                <div>
-                    <div class="flex justify-between items-baseline">
-                        <h3 class="font-semibold text-gray-900">Staff IT Intern</h3>
-                        <span class="text-sm font-medium text-gray-500">PT. Indonesia Steel Tube Works</span>
+                <div class="keep-together">
+                    <div class="flex flex-col sm:flex-row print:flex-row sm:justify-between print:justify-between sm:items-baseline print:items-baseline gap-0.5 sm:gap-2">
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-sm print:text-[13px] inline">Staff IT Intern</h3>
+                            <span class="text-xs sm:text-[13px] print:text-[12px] text-gray-400 mx-1 hidden sm:inline print:inline">&bull;</span>
+                            <span class="block sm:inline print:inline text-xs sm:text-[13px] print:text-[12px] font-medium text-gray-600">PT. Indonesia Steel Tube Works</span>
+                        </div>
+                        <span class="text-xs print:text-[11.5px] font-medium text-gray-500 whitespace-nowrap shrink-0">May 2026 &ndash; Aug 2026</span>
                     </div>
-                    <ul class="list-disc list-inside text-sm text-gray-700 mt-1 space-y-0.5">
+                    <ul class="list-disc list-outside ml-4 text-[13px] print:text-[12px] text-gray-700 mt-1 space-y-0.5 leading-snug">
                         <li>Assisted in IT data migration projects maintaining data integrity and security.</li>
                         <li>Provided daily software troubleshooting and technical support for company staff.</li>
                     </ul>
                 </div>
 
-                <div>
-                    <div class="flex justify-between items-baseline">
-                        <h3 class="font-semibold text-gray-900">Technician</h3>
-                        <span class="text-sm font-medium text-gray-500">PT. Bintang Maraga Lintas Media (XL Vendor)</span>
+                <div class="keep-together">
+                    <div class="flex flex-col sm:flex-row print:flex-row sm:justify-between print:justify-between sm:items-baseline print:items-baseline gap-0.5 sm:gap-2">
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-sm print:text-[13px] inline">Technician</h3>
+                            <span class="text-xs sm:text-[13px] print:text-[12px] text-gray-400 mx-1 hidden sm:inline print:inline">&bull;</span>
+                            <span class="block sm:inline print:inline text-xs sm:text-[13px] print:text-[12px] font-medium text-gray-600">PT. Bintang Maraga Lintas Media (XL Vendor)</span>
+                        </div>
+                        <span class="text-xs print:text-[11.5px] font-medium text-gray-500 whitespace-nowrap shrink-0">Aug 2025 &ndash; Nov 2025</span>
                     </div>
-                    <ul class="list-disc list-inside text-sm text-gray-700 mt-1 space-y-0.5">
+                    <ul class="list-disc list-outside ml-4 text-[13px] print:text-[12px] text-gray-700 mt-1 space-y-0.5 leading-snug">
                         <li>Handled telecommunication infrastructure maintenance.</li>
                         <li>Conducted network troubleshooting to ensure stable and reliable connections.</li>
                     </ul>
                 </div>
 
-                <div>
-                    <div class="flex justify-between items-baseline">
-                        <h3 class="font-semibold text-gray-900">Store Junior Leader</h3>
-                        <span class="text-sm font-medium text-gray-500">PT. Indomarco Prismatama</span>
+                <div class="keep-together">
+                    <div class="flex flex-col sm:flex-row print:flex-row sm:justify-between print:justify-between sm:items-baseline print:items-baseline gap-0.5 sm:gap-2">
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-sm print:text-[13px] inline">Store Junior Leader</h3>
+                            <span class="text-xs sm:text-[13px] print:text-[12px] text-gray-400 mx-1 hidden sm:inline print:inline">&bull;</span>
+                            <span class="block sm:inline print:inline text-xs sm:text-[13px] print:text-[12px] font-medium text-gray-600">PT. Indomarco Prismatama</span>
+                        </div>
+                        <span class="text-xs print:text-[11.5px] font-medium text-gray-500 whitespace-nowrap shrink-0">Jun 2023 &ndash; Apr 2025</span>
                     </div>
-                    <ul class="list-disc list-inside text-sm text-gray-700 mt-1 space-y-0.5">
+                    <ul class="list-disc list-outside ml-4 text-[13px] print:text-[12px] text-gray-700 mt-1 space-y-0.5 leading-snug">
                         <li>Supervised store shifts and managed team performance on the floor.</li>
                         <li>Maintained sales targets and ensured operational efficiency.</li>
                     </ul>
                 </div>
 
-                <div>
-                    <div class="flex justify-between items-baseline">
-                        <h3 class="font-semibold text-gray-900">Store Crew</h3>
-                        <span class="text-sm font-medium text-gray-500">PT. Albany Corona Lestari</span>
+                <div class="keep-together">
+                    <div class="flex flex-col sm:flex-row print:flex-row sm:justify-between print:justify-between sm:items-baseline print:items-baseline gap-0.5 sm:gap-2">
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-sm print:text-[13px] inline">Store Crew</h3>
+                            <span class="text-xs sm:text-[13px] print:text-[12px] text-gray-400 mx-1 hidden sm:inline print:inline">&bull;</span>
+                            <span class="block sm:inline print:inline text-xs sm:text-[13px] print:text-[12px] font-medium text-gray-600">PT. Albany Corona Lestari</span>
+                        </div>
+                        <span class="text-xs print:text-[11.5px] font-medium text-gray-500 whitespace-nowrap shrink-0">May 2022 &ndash; May 2023</span>
                     </div>
-                    <ul class="list-disc list-inside text-sm text-gray-700 mt-1 space-y-0.5">
+                    <ul class="list-disc list-outside ml-4 text-[13px] print:text-[12px] text-gray-700 mt-1 space-y-0.5 leading-snug">
                         <li>Managed daily store operations, inventory, and customer service.</li>
                     </ul>
                 </div>
 
-                <div>
-                    <div class="flex justify-between items-baseline">
-                        <h3 class="font-semibold text-gray-900">Technician</h3>
-                        <span class="text-sm font-medium text-gray-500">PT. Solusi Mitra Tama</span>
+                <div class="keep-together">
+                    <div class="flex flex-col sm:flex-row print:flex-row sm:justify-between print:justify-between sm:items-baseline print:items-baseline gap-0.5 sm:gap-2">
+                        <div>
+                            <h3 class="font-semibold text-gray-900 text-sm print:text-[13px] inline">Technician</h3>
+                            <span class="text-xs sm:text-[13px] print:text-[12px] text-gray-400 mx-1 hidden sm:inline print:inline">&bull;</span>
+                            <span class="block sm:inline print:inline text-xs sm:text-[13px] print:text-[12px] font-medium text-gray-600">PT. Solusi Mitra Tama</span>
+                        </div>
+                        <span class="text-xs print:text-[11.5px] font-medium text-gray-500 whitespace-nowrap shrink-0">Nov 2021 &ndash; Apr 2022</span>
                     </div>
-                    <ul class="list-disc list-inside text-sm text-gray-700 mt-1 space-y-0.5">
+                    <ul class="list-disc list-outside ml-4 text-[13px] print:text-[12px] text-gray-700 mt-1 space-y-0.5 leading-snug">
                         <li>Conducted hardware maintenance, installations, and system troubleshooting.</li>
                     </ul>
                 </div>
@@ -135,54 +220,67 @@
         </section>
 
         <!-- Projects -->
-        <section class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800 uppercase tracking-wider mb-4 border-l-4 border-blue-600 pl-2">Projects</h2>
-            
-            <div class="grid grid-cols-2 gap-4">
-                <div class="bg-gray-50 p-3 rounded border border-gray-200">
-                    <h3 class="font-semibold text-gray-900 text-sm mb-1">3D Anatomy E-Learning</h3>
-                    <p class="text-xs text-blue-600 font-mono mb-2">React, Vite, Three.js</p>
-                    <p class="text-xs text-gray-700">Interactive educational application featuring 3D models of human anatomy for medical and biological studies.</p>
+        <section class="mb-5">
+            <div class="flex justify-between items-baseline mb-3">
+                <h2 class="text-base sm:text-lg print:text-[15px] font-bold text-gray-800 uppercase tracking-wider border-l-4 border-blue-600 pl-2.5">Projects</h2>
+                <a href="https://github.com/davidaprr" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline font-medium">
+                    <i class="fab fa-github mr-1"></i>github.com/davidaprr
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-3">
+                <div class="bg-gray-50 p-3 rounded border border-gray-200 keep-together">
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <h3 class="font-semibold text-gray-900 text-sm print:text-[13px]">Desa Sukadami Web Portal</h3>
+                        <span class="text-[10px] font-medium uppercase tracking-wide bg-amber-100 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded shrink-0">Demo</span>
+                    </div>
+                    <p class="text-[11px] text-blue-600 font-mono mb-1.5">React 19, TypeScript</p>
+                    <p class="text-xs print:text-[11.5px] text-gray-700 leading-snug">Interactive web portal demo for Pemerintah Desa Sukadami (Cikarang Selatan, Bekasi Regency), featuring letter submission services, APBDes budget transparency, an UMKM showcase, public aspirations, and three selectable UI themes.</p>
                 </div>
-                <div class="bg-gray-50 p-3 rounded border border-gray-200">
-                    <h3 class="font-semibold text-gray-900 text-sm mb-1">NB Studio Bekasi</h3>
-                    <p class="text-xs text-blue-600 font-mono mb-2">Node.js, Express, MySQL</p>
-                    <p class="text-xs text-gray-700">Comprehensive web application streamlining booking, portfolio showcasing, and dynamic client management.</p>
+                <div class="bg-gray-50 p-3 rounded border border-gray-200 keep-together">
+                    <h3 class="font-semibold text-gray-900 text-sm print:text-[13px] mb-0.5">NB Studio Bekasi</h3>
+                    <p class="text-[11px] text-blue-600 font-mono mb-1.5">Node.js, Express, MySQL</p>
+                    <p class="text-xs print:text-[11.5px] text-gray-700 leading-snug">Comprehensive web application streamlining booking, portfolio showcasing, and dynamic client management.</p>
                 </div>
-                <div class="bg-gray-50 p-3 rounded border border-gray-200 col-span-2">
-                    <h3 class="font-semibold text-gray-900 text-sm mb-1">Hapsah Room</h3>
-                    <p class="text-xs text-blue-600 font-mono mb-2">PHP, MySQL, Bootstrap</p>
-                    <p class="text-xs text-gray-700">Management system focusing on UI elegance and efficient data handling for apartment reservations.</p>
+                <div class="bg-gray-50 p-3 rounded border border-gray-200 sm:col-span-2 print:col-span-2 keep-together">
+                    <h3 class="font-semibold text-gray-900 text-sm print:text-[13px] mb-0.5">Hapsah Room</h3>
+                    <p class="text-[11px] text-blue-600 font-mono mb-1.5">PHP, MySQL, Bootstrap</p>
+                    <p class="text-xs print:text-[11.5px] text-gray-700 leading-snug">Management system focusing on UI elegance and efficient data handling for apartment reservations.</p>
                 </div>
             </div>
         </section>
 
         <!-- Education & Skills -->
-        <div class="grid grid-cols-2 gap-6">
-            <section>
-                <h2 class="text-xl font-bold text-gray-800 uppercase tracking-wider mb-2 border-l-4 border-blue-600 pl-2">Education</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-5">
+            <section class="keep-together">
+                <h2 class="text-base sm:text-lg print:text-[15px] font-bold text-gray-800 uppercase tracking-wider mb-2 border-l-4 border-blue-600 pl-2.5">Education</h2>
                 <div>
-                    <h3 class="font-semibold text-gray-900">Bachelor of Information Systems</h3>
-                    <p class="text-sm text-gray-600">Universitas Terbuka (Currently Pursuing)</p>
+                    <h3 class="font-semibold text-gray-900 text-sm print:text-[13px]">Bachelor of Information Systems</h3>
+                    <p class="text-xs sm:text-[13px] print:text-[12px] text-gray-600 mt-0.5">Universitas Terbuka Jakarta</p>
+                    <p class="text-xs print:text-[11.5px] font-medium text-gray-500 mt-0.5">2025 &ndash; Present &bull; Semester 2</p>
                 </div>
             </section>
-            
-            <section>
-                <h2 class="text-xl font-bold text-gray-800 uppercase tracking-wider mb-2 border-l-4 border-blue-600 pl-2">Skills</h2>
-                <div class="flex flex-wrap gap-2 text-sm text-gray-700">
-                    <span class="bg-gray-100 px-2 py-1 rounded">HTML/CSS</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded">JavaScript</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded">Node.js</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded">MySQL</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded">React</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded">MS Dynamics 365</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded">Advanced Excel</span>
-                    <span class="bg-gray-100 px-2 py-1 rounded">Local AI Agents</span>
+
+            <section class="keep-together">
+                <h2 class="text-base sm:text-lg print:text-[15px] font-bold text-gray-800 uppercase tracking-wider mb-2 border-l-4 border-blue-600 pl-2.5">Skills</h2>
+                <div class="flex flex-wrap gap-1.5 text-xs print:text-[11px] text-gray-700">
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">HTML/CSS</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">JavaScript</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">TypeScript</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">React</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">Node.js</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">Express</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">PHP</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">MySQL</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">Bootstrap</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">MS Dynamics 365</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">Advanced Excel</span>
+                    <span class="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded">Local AI Agents</span>
                 </div>
             </section>
         </div>
 
-    </div>
+    </main>
 
 </body>
 </html>
